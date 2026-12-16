@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#dce8ff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>МОС Стрижка • Салон на Флотской, 78 • Демо</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/onest.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M12 4l8 8-8 8"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="7" y="7" width="14" height="14" rx="3"/><path d="M16 4V3H4a1 1 0 0 0-1 1v12h1"/></symbol>
+  </svg>
+  <a class="skip" href="#services">Перейти к подбору услуги</a>
+  <div class="sky">
+    <header class="wrap">
+      <a class="brand" href="#top" aria-label="МОС Стрижка, в начало"><img src="mark.svg" width="42" height="42" alt="">МОС Стрижка</a>
+      <span class="demo">Демо</span>
+      <nav id="nav" aria-label="По сайту">
+        <a href="#services">Услуги и цены</a><a href="#team">Мастера</a><a href="#salon">Салон</a>
+      </nav>
+      <a class="directions" href="#contacts">Как добраться <svg class="icon se" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button class="burger" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню"><i></i><i></i></button>
+    </header>
+  </div>
+  <main>
+  <div class="sky">
+      <section class="hero wrap" aria-labelledby="main-title">
+        <div class="intro">
+          <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#map"/></svg>Москва, Флотская улица, 78</div>
+          <h1 id="main-title">Стрижки<br>на <span>Флотской<svg viewBox="0 0 457 31" preserveAspectRatio="none" aria-hidden="true"><path d="M5 25C99 8 336-3 450 16" fill="none" stroke="#ff492b" stroke-width="9" stroke-linecap="round"/></svg></span></h1>
+          <p>Стрижём взрослых и детей, подбираем цвет волос и&nbsp;делаем маникюр.</p>
+          <div class="hero-actions">
+            <a class="button" href="#services">Выбрать услугу <svg class="icon se" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <span class="hours"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Ежедневно<br>10:00 – 21:00</span>
+          </div>
+        </div>
+        <img class="portrait" src="portrait.svg" width="680" height="584" alt="" fetchpriority="high">
+      </section>
+  </div>
+  <section class="wrap section" id="services" aria-labelledby="price-title">
+    <div class="heading">
+      <h2 id="price-title">Услуги и цены</h2>
+      <a class="link" href="https://mos-strizhka.ru/price/" target="_blank" rel="noopener noreferrer">Полный прайс <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <noscript><p>Для интерактивного расчёта включите JavaScript или откройте полный прайс салона.</p></noscript>
+    <div class="categories" role="group" aria-label="Направление">
+      <button data-group="women" aria-pressed="true">Женские</button>
+      <button data-group="color" aria-pressed="false">Окрашивание</button>
+      <button data-group="men" aria-pressed="false">Мужские</button>
+      <button data-group="kids" aria-pressed="false">Детские</button>
+      <button data-group="nails" aria-pressed="false">Ногти</button>
+    </div>
+    <div class="picker">
+      <div id="options" aria-label="Варианты услуги" role="group"></div>
+      <aside class="receipt" id="estimate" aria-labelledby="est-title">
+        <div class="total" aria-live="polite" aria-atomic="true">
+          <h3 id="est-title">Ваш выбор</h3>
+          <div id="details"></div>
+          <div class="price-row"><span id="cost-label"></span><strong id="cost"></strong></div>
+          <p id="note"></p>
+        </div>
+        <div class="preference">
+          <label for="stylist">Мастер</label>
+          <div class="select"><select id="stylist"></select></div>
+        </div>
+        <button id="open" class="button">Подготовить запрос <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <p class="hint">Демо: запрос не отправляется, запись не создаётся.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="team" id="team" aria-labelledby="team-title">
+    <div class="wrap section">
+      <div class="heading"><h2 id="team-title">Мастера</h2><a class="link" href="https://mos-strizhka.ru/#specialists" target="_blank" rel="noopener noreferrer">Вся команда <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="team-list">
+        <article>
+          <img src="assets/elena.webp" alt="Елена Чегарева" width="110" height="110" loading="lazy">
+          <div><h3>Елена<br>Чегарева</h3><span>Парикмахер</span></div>
+          <p>Стрижки для всей семьи, подбор формы, окрашивание и&nbsp;вечерние укладки.</p>
+          <button data-master="elena" class="link" aria-label="Выбрать Елену Чегареву">Выбрать мастера <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </article>
+        <article>
+          <img src="assets/svetlana-a.webp" alt="Светлана Агурова" width="110" height="110" loading="lazy">
+          <div><h3>Светлана<br>Агурова</h3><span>Парикмахер</span></div>
+          <p>Женские, мужские и детские стрижки, мелирование и&nbsp;окрашивание.</p>
+          <button data-master="agurova" class="link" aria-label="Выбрать Светлану Агурову">Выбрать мастера <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </article>
+        <article>
+          <img src="assets/svetlana-n.webp" alt="Светлана Намничало" width="110" height="110" loading="lazy">
+          <div><h3>Светлана<br>Намничало</h3><span>Ногтевой сервис</span></div>
+          <p>Маникюр и педикюр, уход за руками и стопами, покрытие гель-лаком.</p>
+          <button data-master="namnichalo" class="link" aria-label="Выбрать Светлану Намничало">Выбрать мастера <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section visit" id="salon" aria-labelledby="salon-title">
+    <div class="gallery" aria-label="Фотографии салона" role="group">
+      <img id="photo" src="assets/entrance.webp" alt="Вход в салон со стороны Флотской улицы" loading="lazy" width="1080" height="720">
+      <div class="controls">
+        <button class="prev" aria-label="Предыдущее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <span id="counter" aria-live="polite">1 / 4</span>
+        <button class="next" aria-label="Следующее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="contact" id="contacts">
+      <h2 id="salon-title">Как нас найти</h2>
+      <p><svg class="icon" aria-hidden="true"><use href="#map"/></svg>Москва, Флотская улица, 78</p>
+      <p><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Ежедневно с 10:00 до 21:00</p>
+      <a class="button" href="https://yandex.ru/maps/org/1279329798" target="_blank" rel="noopener noreferrer">Яндекс Карты <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="link" href="https://mos-strizhka.ru/#contacts" target="_blank" rel="noopener noreferrer">Контакты салона <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <div class="wrap"><a class="brand" href="#top"><img src="mark.svg" width="42" height="42" alt="">МОС Стрижка</a>
+      <p>Неофициальная демонстрация редизайна. Фото и сведения о мастерах: <a href="https://mos-strizhka.ru/" target="_blank" rel="noopener noreferrer">МОС Стрижка / Zoon</a>. Цены приведены для примера по <a href="https://mos-strizhka.ru/price/" target="_blank" rel="noopener noreferrer">прайсу салона</a>. Стоимость и время визита уточняйте у администратора.</p>
+    </div>
+  </footer>
+  <dialog id="draft" aria-labelledby="draft-title">
+    <div class="modal">
+      <div class="heading"><h2 id="draft-title">Запрос в салон</h2><button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+      <p>Это черновик. Его можно изменить и скопировать. Демо ничего не отправляет и не бронирует время.</p>
+      <label for="message">Текст сообщения</label>
+      <textarea id="message" rows="7" spellcheck="false" autocomplete="off"></textarea>
+      <button id="copy" class="button">Скопировать текст <svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg></button>
+      <p class="status" role="status"></p>
+      <a class="link" href="https://mos-strizhka.ru/#contacts" target="_blank" rel="noopener noreferrer">Контакты на сайте салона <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
+</body>
+</html>
