@@ -5,7 +5,7 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 const price = (value, from = false) => (from ? 'от ' : '') +
   new Intl.NumberFormat('ru-RU').format(value).replace(' ', ' ') + ' ₽';
 
-const hair = ['Короткие', 'Средние', 'Длинные до 30 см', 'Длинные от 30 см'];
+const hair = ['Короткие', 'Средние', 'Длинные до 30 см', 'Длинные от 30 см'];
 const wash = 'Мытьё головы включено.';
 const optionalWash = {title:'Мытьё головы', cost:50};
 const materials = 'Материалы оплачиваются отдельно. Расход красителя и оксида зависит от волос.';
@@ -34,7 +34,7 @@ const services = {
     {title:'Оформление контура бороды', prices:[450], from:[0]}
   ],
   kids:[
-    {title:'Стрижка для девочки', prices:[800,900,900,1000], from:[2,3], options:['Короткие до 10 см','Средние до плеч',hair[2],hair[3]]},
+    {title:'Стрижка для девочки', prices:[800,900,900,1000], from:[2,3], options:['Короткие до 10 см','Средние до плеч',hair[2],hair[3]]},
     {title:'Стрижка для мальчика', prices:[700,800], options:['5–9 лет','От 10 лет'], label:'Возраст ребёнка', extra:optionalWash},
     {title:'Подравнивание для девочки', prices:[700], note:'Один ровный срез.'},
     {title:'Детская стрижка чёлки', prices:[350]}
@@ -73,7 +73,7 @@ function setGroup(key, preferred = master) {
   plus = false;
   const ids = key==='nails' ? ['namnichalo'] : ['elena','agurova'];
   master = ids.includes(preferred) ? preferred : '';
-  $('[id=stylist]').replaceChildren(new Option('Без предпочтений',''), ...ids.map(id=>new Option(masters[id],id)));
+  $('#stylist').replaceChildren(new Option('Без предпочтений',''), ...ids.map(id=>new Option(masters[id],id)));
   $('#stylist').value = master;
   $$('[data-group]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.group===key)));
   display();
@@ -161,7 +161,7 @@ $$('[data-master]').forEach(button=>button.onclick=()=>{
 const dialog = $('#draft'), message = $('#message'), statusLine = $('.status');
 function compose(){
   const {s,additions,sum,from,length,cover} = selection();
-  const detail = [s.title,cover?.cost?'':length,...additions.map(a=>a.title)].filter(Boolean).join(', ');
+  const detail = [s.title,cover?.cost?'':length,...additions.map(a=>a.title)].filter(Boolean).map((text,i)=>i?text.charAt(0).toLowerCase()+text.slice(1):text).join(', ');
   return ['Здравствуйте! Подскажите, пожалуйста, когда можно записаться в салон на Флотской, 78?',
     'Услуга: '+detail+'.',master?'Мастер: '+masters[master]+'.':'Мастер: без предпочтений.',
     group==='color'?'В прайсе за работу указано '+price(sum,from)+'. Сколько примерно получится с учётом материалов?':'В прайсе указано '+price(sum,from)+'. Подскажите, пожалуйста, актуальную стоимость.'].join('\n');
@@ -185,7 +185,9 @@ $('#copy').onclick=async()=>{
   } catch {
     message.focus();
     message.select();
-    statusLine.textContent='Текст выделен. Выберите «Копировать» на устройстве.';
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { /* use selection */ }
+    statusLine.textContent=copied ? 'Текст скопирован. Сообщение не отправлено.' : 'Текст выделен. Выберите «Копировать» на устройстве.';
   }
 };
 const gallery = [

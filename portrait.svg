@@ -38,7 +38,7 @@
   <g clip-path="url(#crop)" fill="none" stroke="#fffdf8" stroke-width="9">
     <path d="M230 457C251 540 378 538 460 409M174 481C223 585 416 562 481 419M143 503C207 636 460 578 510 430M121 528C211 699 496 588 543 448M573 454Q560 524 489 588M602 462Q594 539 537 594M634 472Q619 551 580 594M659 499Q650 548 620 594"/>
   </g>
-  <path fill="#fabfaa" d="M266 450C326 491 389 427 403 385L426 424C393 503 294 514 269 459Z"/>
+  <path fill="#fabfaa" d="M277 455L305 417L399 375L427 422C390 500 302 520 277 455Z"/>
   <use href="#glint" fill="#ff492b" transform="translate(145 93) rotate(-8) scale(1.48)"/>
   <use href="#glint" fill="#ff492b" transform="translate(105 129) rotate(-8) scale(.56)"/>
   <use href="#glint" fill="#3047ff" transform="translate(610 180) rotate(6)"/>
